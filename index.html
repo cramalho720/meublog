@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACR Developer | Soluções Digitais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #3767ed;
+    --blue: #168df5;
+    --dark: #101b62;
+    --purple: #6656ed;
+    --text: #252c3c;
+    --muted: #8992a6;
+    --light: #f5f8ff;
+    --white: #ffffff;
+    --navy: #0a1240;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: #fff;
+    overflow-x: hidden;
+    font-weight: 400;
+}
+
+h1, h2, h3, h4, .logo, .hero-brand, .section-title, .intro-title {
+    font-family: 'Sora', sans-serif;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; }
+img { display: block; max-width: 100%; }
+
+/* HEADER */
+
+.header {
+    width: 100%;
+    height: 76px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-container {
+    width: 80%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO — TAMANHO HORIZONTAL, SEM DESFOQUE */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    flex-shrink: 0;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.logo img {
+    width: 155px;
+    height: 45px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    filter: none;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* MENU CENTRALIZADO */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex: 1;
+}
+
+.nav-menu a {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333b4b;
+    transition: .3s;
+    position: relative;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active { color: var(--primary); }
+
+.nav-menu a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    font-size: 26px;
+    color: var(--dark);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    padding: 130px 10% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: #f5f8ff;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.08;
+    z-index: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 42%;
+    background: #e8f0ff;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+}
+
+.hero-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    font-size: 12px;
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+    max-width: 560px;
+}
+
+.hero h1 span { color: var(--primary); }
+
+.hero-description {
+    color: #6b7690;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 460px;
+    margin: 22px 0 30px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 28px;
+    border-radius: 30px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgba(10, 18, 64, .25);
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(55, 103, 237, .35);
+}
+
+/* IMAGEM DO HERO */
+
+.hero-visual {
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(10, 18, 64, .18);
+    position: relative;
+    border: 6px solid #fff;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-image-fallback {
+    position: absolute;
+    inset: 0;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    padding: 40px;
+    text-align: center;
+    z-index: -1;
+}
+
+.hero-image-fallback .icon-big {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: .95;
+}
+
+.hero-image-fallback h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.hero-image-fallback p {
+    font-size: 13px;
+    opacity: .85;
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+/* INDICADORES */
+
+.hero-indicators {
+    display: flex;
+    gap: 7px;
+    margin-top: 35px;
+}
+
+.hero-indicators span {
+    width: 7px;
+    height: 7px;
+    background: #d5ddec;
+    border-radius: 10px;
+}
+
+.hero-indicators span:first-child {
+    width: 24px;
+    background: var(--primary);
+}
+
+/* APRESENTAÇÃO */
+
+.intro {
+    padding: 80px 10%;
+    background: #fff;
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.intro-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.intro-description {
+    max-width: 900px;
+    color: #6b7690;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 40px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    min-height: 200px;
+    padding: 28px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    background: #f5f8ff;
+    border: 1px solid #e3e9f5;
+    box-shadow: 0 8px 25px rgba(16, 27, 98, .04);
+    transition: .35s;
+}
+
+.service-card:nth-child(2) { background: #ecf4ff; }
+.service-card:nth-child(3) { background: #f0f0ff; }
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(16, 27, 98, .1);
+    border-color: var(--primary);
+}
+
+.service-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    transition: .35s;
+}
+
+.service-card:hover .service-icon { background: var(--primary); }
+
+.service-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: #6b7690;
+}
+
+.service-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, .6);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    border-top: 1px solid #e3e9f5;
+}
+
+.plus {
+    position: absolute;
+    right: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.service-card:last-child .plus { display: none; }
+
+.mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.mini-card {
+    padding: 22px;
+    min-height: 100px;
+    border: 1px solid #e3e9f3;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(16, 27, 98, .04);
+    transition: .3s;
+}
+
+.mini-card:hover { border-color: var(--primary); }
+
+.mini-card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #6b7690;
+}
+
+/* ===== CLIENTES ===== */
+
+.clients {
+    padding: 70px 0 80px;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+}
+
+.clients .section-container {
+    text-align: center;
+}
+
+.clients .section-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.8px;
+}
+
+.clients .section-subtitle {
+    font-size: 13px;
+    color: #8e9bd1;
+    margin-bottom: 45px;
+    font-weight: 400;
+}
+
+.client-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0 30px;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.client-carousel {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: max-content;
+    animation: autoScroll 30s linear infinite;
+}
+
+.client-carousel:hover { animation-play-state: paused; }
+
+/* CARD DE CLIENTE — SEM CONTAINER/BORDA, TAMANHO REDUZIDO */
+
+.client-card {
+    position: relative;
+    overflow: visible;
+    border-radius: 16px;
+    flex-shrink: 0;
+    display: block;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    transition: .3s ease;
+    line-height: 0;
+}
+
+.client-card img {
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.client-card:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,.4);
+}
+
+.client-card span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    background: #fff;
+    color: var(--primary);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+    line-height: 1.2;
+    box-shadow: 0 4px 15px rgba(10, 18, 64, .2);
+    opacity: 0;
+}
+
+.client-card:hover span {
+    background: var(--primary);
+    color: #fff;
+    opacity: 1;
+}
+
+/* PRODUTOS */
+
+.products {
+    padding: 70px 0 80px;
+    background: var(--navy);
+    color: #fff;
+    overflow: hidden;
+}
+
+.products .section-container {
+    text-align: center;
+}
+
+.section-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 35px;
+    letter-spacing: -0.8px;
+}
+
+.product-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 45px;
+    flex-wrap: wrap;
+}
+
+.product-tabs button {
+    background: none;
+    color: #8e9bd1;
+    font-size: 13px;
+    padding: 10px 0;
+    position: relative;
+    transition: .3s;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.product-tabs button:hover { color: #d5e0ff; }
+
+.product-tabs button.active {
+    color: #fff;
+    font-weight: 700;
+}
+
+.product-tabs button.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    bottom: 0;
+    left: 0;
+}
+
+/* CARROSSEL DE PRODUTOS */
+
+.product-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0 30px;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.product-carousel {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: max-content;
+    animation: autoScroll 30s linear infinite;
+}
+
+.product-carousel:hover { animation-play-state: paused; }
+
+@keyframes autoScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* EFEITO PULANDO COM A MESMA INTENSIDADE */
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+.product-card {
+    width: 360px;
+    height: 230px;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #142166;
+    border: 1px solid #2a3894;
+    flex-shrink: 0;
+    animation: bounce 2s ease-in-out infinite;
+    transition: border-color .4s ease, box-shadow .4s ease;
+}
+
+.product-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    animation-play-state: paused;
+}
+
+.product-card.center {
+    width: 460px;
+    background: var(--primary);
+    box-shadow: 0 15px 35px rgba(0,0,0,.35);
+}
+
+.product-card h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+    font-weight: 700;
+}
+
+.product-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #c8d4f7;
+    max-width: 320px;
+    position: relative;
+    z-index: 2;
+}
+
+.product-card a {
+    background: #fff;
+    color: var(--primary);
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    width: fit-content;
+    margin-top: 17px;
+    position: relative;
+    z-index: 2;
+    transition: .3s;
+}
+
+.product-card a:hover {
+    background: #e8f0ff;
+    transform: translateX(4px);
+}
+
+.product-decoration {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .06);
+}
+
+/* NOTÍCIAS */
+
+.news { padding: 80px 10%; background: #fff; }
+
+.news-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.news-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.news-header a {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.news-featured small {
+    color: #9ba4b4;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.news-image {
+    height: 220px;
+    border-radius: 16px;
+    margin: 15px 0 18px;
+    overflow: hidden;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 4px solid #f0f4ff;
+}
+
+.news-image::before {
+    content: "TECHNOLOGY";
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 6px;
+}
+
+.news-image::after {
+    content: "INNOVATION";
+    position: absolute;
+    bottom: 30px;
+    font-size: 10px;
+    letter-spacing: 8px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.news-featured h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+}
+
+.news-featured p {
+    font-size: 13px;
+    color: #6b7690;
+    line-height: 1.7;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-item {
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    gap: 20px;
+    transition: .3s;
+}
+
+.news-item:hover { padding-left: 10px; }
+
+.news-item small {
+    font-size: 11px;
+    color: #a2aaba;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.news-item h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+}
+
+.news-item p {
+    font-size: 12px;
+    color: #6b7690;
+    line-height: 1.6;
+}
+
+/* PARCEIROS */
+
+.partners { padding: 50px 10% 100px; background: #fff; }
+
+.partners h2 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.8px;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px 25px;
+    align-items: center;
+}
+
+.partner {
+    text-align: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #a8b2c7;
+    transition: .3s;
+    padding: 20px 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+}
+
+.partner:hover {
+    color: var(--primary);
+    background: #f5f8ff;
+    border-color: #e3e9f5;
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--navy);
+    color: #fff;
+    position: relative;
+    padding: 80px 10% 25px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+/* LOGO NO FOOTER — MESMO TAMANHO, SEM DESFOQUE */
+
+.footer-brand-mark .logo {
+    width: 155px;
+    height: 45px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.footer-brand-mark .logo img {
+    width: 155px;
+    height: 45px;
+    object-fit: contain;
+    object-position: left center;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+    filter: none;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.footer-description {
+    color: #a8b2d1;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 320px;
+    margin-top: 15px;
+}
+
+.footer-column h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 13px;
+    color: #a8b2d1;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+/* REDES SOCIAIS */
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.social-links a {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a8b2d1;
+    transition: .3s;
+    margin-bottom: 0;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-4px);
+    padding-left: 0;
+}
+
+.social-links svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 55px auto 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    padding-top: 25px;
+    font-size: 12px;
+    color: #8e9bd1;
+    text-align: center;
+}
+
+/* BOTÃO FLUTUANTE */
+
+.floating-button {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 90;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 20px;
+    box-shadow: 0 5px 20px rgba(55, 103, 237, .4);
+    transition: .3s;
+}
+
+.floating-button:hover {
+    transform: translateY(-3px);
+    background: var(--navy);
+    box-shadow: 0 8px 25px rgba(10, 18, 64, .4);
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 900px) {
+    .nav-container { width: 90%; }
+    .hero { padding: 120px 7% 60px; }
+    .hero-container { gap: 20px; }
+    .hero h1 { font-size: 32px; }
+    .hero::after { width: 50%; }
+    .product-card { width: 300px; }
+    .product-card.center { width: 350px; }
+    .footer-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+    .logo img {
+        width: 130px;
+        height: 38px;
+    }
+
+    .header {
+        height: 65px;
+        background: #ffffffed;
+        position: fixed;
+        backdrop-filter: blur(10px);
+    }
+
+    .footer-brand-mark .logo,
+    .footer-brand-mark .logo img {
+        width: 130px;
+        height: 38px;
+    }
+
+    .menu-toggle { display: block; }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 25px;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, .06);
+        border-top: 1px solid #e3e9f5;
+    }
+
+    .nav-menu.show { display: flex; }
+
+    .hero { padding: 110px 7% 40px; }
+    .hero-container { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .hero-visual { height: 300px; margin-top: 20px; }
+    .hero::after { display: none; }
+
+    .intro, .news, .partners { padding-left: 7%; padding-right: 7%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .plus { display: none; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .product-tabs { gap: 18px; }
+    .product-card { width: 280px; height: 220px; }
+    .product-card.center { width: 280px; }
+    .client-card img { width: 170px; }
+    .news-grid { grid-template-columns: 1fr; gap: 25px; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .footer { padding-left: 7%; padding-right: 7%; }
+    .footer-container { grid-template-columns: 1fr 1fr; gap: 35px 20px; }
+    .footer-description { max-width: 100%; }
+}
+
+@media(max-width: 380px) {
+    .footer-container { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="nav-container">
+
+        <a href="#inicio" class="logo" aria-label="ACR Developer">
+            <img src="logu.png" alt="ACR Developer">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="#inicio" class="active">Início</a>
+            <a href="#clientes">Clientes</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#noticias">Notícias</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">Inovação e Tecnologia</div>
+
+            <h1>
+                Transformando ideias em
+                <span>soluções digitais</span>
+            </h1>
+        </div>
+                
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SOBRE / SERVIÇOS -->
+
+<section class="intro" id="sobre">
+    <div class="section-container">
+
+        <h2 class="intro-title">Quem somos</h2>
+
+        <p class="intro-description">
+            Somos uma empresa focada em tecnologia e inovação.
+            Nosso objetivo é oferecer soluções modernas que ajudam
+            empresas a otimizar processos, melhorar resultados e
+            construir novas oportunidades no ambiente digital.
+        </p>
+
+        <div class="services-grid" id="servicos">
+
+            <div class="service-card">
+                <div class="service-icon">☁</div>
+                <h3>Infraestrutura</h3>
+                <p>Estrutura tecnológica para seu negócio.</p>
+                <div class="service-bottom">Tecnologia e segurança</div>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◈</div>
+                <h3>Plataformas digitais</h3>
+                <p>Desenvolvimento de soluções inteligentes.</p>
+                <div class="service-bottom">Soluções personalizadas</div>
+                <span class="plus">+</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◎</div>
+                <h3>Aplicações web</h3>
+                <p>Sistemas e ferramentas para empresas.</p>
+                <div class="service-bottom">Inovação digital</div>
+            </div>
+
+        </div>
+
+        <div class="mini-grid">
+            <div class="mini-card">
+                <p>
+                    Soluções tecnológicas modernas para facilitar
+                    o crescimento e desenvolvimento empresarial.
+                </p>
+            </div>
+            <div class="mini-card">
+                <p>
+                    Desenvolvimento de plataformas e sistemas
+                    com foco em desempenho e qualidade.
+                </p>
+            </div>
+            <div class="mini-card">
+                <p>
+                    Tecnologia integrada para oferecer
+                    experiências digitais eficientes.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CLIENTES -->
+
+<section class="clients" id="clientes">
+
+    <div class="section-container">
+
+        <h2 class="section-title">
+            Nossos clientes
+        </h2>
+
+        <p class="section-subtitle">
+            Empresas que confiam em nossas soluções digitais
+        </p>
+
+    </div>
+
+    <div class="client-carousel-wrapper">
+        <div class="client-carousel">
+
+            <a href="https://lacasaburguer101-sys.github.io/CARDAPIO-ONLINE-SITE/" target="_blank" class="client-card">
+                <img src="lacasa.png" alt="TechCorp">
+                <span>Visitar site →</span>
+            </a>
+
+            <a href="https://msturismocom1-sudo.github.io/Ms.turismo/" target="_blank" class="client-card">
+                <img src="mss.png" alt="Digital Group">
+                <span>Visitar site →</span>
+            </a>
+
+            <a href="https://rener-souza-personal.github.io/site-personal/" target="_blank" class="client-card">
+                <img src="rener.jpeg" alt="CloudNet">
+                <span>Visitar site →</span>
+            </a>
+
+            <a href="https://drgelmarnunes-site.github.io/agendar/" target="_blank" class="client-card">
+                <img src="gelmar.png" alt="Solutions">
+                <span>Visitar site →</span>
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- NOTÍCIAS -->
+
+<section class="news" id="noticias">
+    <div class="section-container">
+
+        <div class="news-header">
+            <h2>Novidades e notícias</h2>
+            <a href="#">Ver todas →</a>
+        </div>
+
+        <div class="news-grid">
+
+            <div class="news-featured">
+                <small>28/11/2026</small>
+                <div class="news-image"></div>
+                <h3>Inovação tecnológica e o futuro das plataformas digitais</h3>
+                <p>
+                    Descubra como as novas tecnologias estão
+                    transformando o mercado e criando novas
+                    possibilidades para empresas.
+                </p>
+            </div>
+
+            <div class="news-list">
+
+                <article class="news-item">
+                    <small>26/11/2026</small>
+                    <div>
+                        <h3>Novas soluções para o mercado digital</h3>
+                        <p>Conheça as tendências e novidades do universo tecnológico.</p>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <small>20/11/2026</small>
+                    <div>
+                        <h3>Tecnologia e transformação empresarial</h3>
+                        <p>Como a inovação pode melhorar os processos de uma empresa.</p>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <small>15/11/2026</small>
+                    <div>
+                        <h3>O crescimento das plataformas inteligentes</h3>
+                        <p>Soluções digitais cada vez mais eficientes e acessíveis.</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer" id="contato">
+    <div class="footer-container">
+
+        <div>
+            <div class="footer-brand-mark">
+                <span class="logo">
+                    <img src="logu.png" alt="ACR Developer">
+                </span>
+            </div>
+            <p class="footer-description">
+                Conectando tecnologia, inovação e oportunidades.
+                Trabalhamos para oferecer soluções digitais
+                modernas, inteligentes e eficientes para
+                empresas e pessoas.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Institucional</h4>
+            <a href="#">Nossa empresa</a>
+            <a href="#">Política de privacidade</a>
+            <a href="#">Termos de uso</a>
+            
+        </div>
+
+        <div class="footer-column">
+            <h4>Redes sociais</h4>
+            <div class="social-links">
+                <a href="https://www.instagram.com/c__ramalho.dev?lqvp=bTByb2dhdWQyNm8%3D&utm_source=qr" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/5500000000000" target="_blank" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        2026 ACR DEVELOPER
+    </div>
+</footer>
+
+<button class="floating-button" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+    ↑
+</button>
+
+<script>
+
+// MENU MOBILE
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+    menuToggle.textContent = navMenu.classList.contains('show') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+        menuToggle.textContent = '☰';
+    });
+});
+
+// ABAS
+document.querySelectorAll('.product-tabs button').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.product-tabs button')
+            .forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+    });
+});
+
+// ANIMAÇÃO AO ROLAR
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .mini-card, .news-item').forEach(element => {
+    element.style.opacity = '0';
+    element.style.transform = 'translateY(20px)';
+    element.style.transition = 'all .6s ease';
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
